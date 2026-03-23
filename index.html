@@ -6,267 +6,699 @@
 <title>自宅トレーニングメニュー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
+:root {
+  --bg:        #ffffff;
+  --bg2:       #f5f4f0;
+  --bg3:       #eeede9;
+  --t1:        #1a1a18;
+  --t2:        #5a5a56;
+  --t3:        #8f8f8a;
+  --b0:        rgba(0,0,0,0.06);
+  --b1:        rgba(0,0,0,0.10);
+  --b2:        rgba(0,0,0,0.16);
+  --b3:        rgba(0,0,0,0.24);
+  --r:         10px;
+  --rl:        14px;
+  --green-bg:  #e0f4ec; --green-t: #0d6648;
+  --amber-bg:  #faebd4; --amber-t: #7a4a10;
+  --purple-bg: #ebebfc; --purple-t: #3830a0;
+  --blue-bg:   #e4f0fb; --blue-t:  #184e90;
+  --coral-bg:  #faeae6; --coral-t: #8c3420;
+  --icon-leg:  #d6f0e4;
+  --icon-back: #dceef8;
+  --icon-core: #fbe9d2;
+  --nav-h: 56px;
+}
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary:   #ffffff;
-    --bg-secondary: #f5f4f0;
-    --bg-tertiary:  #eeede9;
-    --text-primary: #1a1a18;
-    --text-secondary: #5a5a56;
-    --text-tertiary: #8f8f8a;
-    --border-light: rgba(0,0,0,0.08);
-    --border-mid:   rgba(0,0,0,0.14);
-    --border-strong:rgba(0,0,0,0.22);
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --accent-green-bg:   #e0f4ec;
-    --accent-green-text: #0d6648;
-    --accent-amber-bg:   #faebd4;
-    --accent-amber-text: #7a4a10;
-    --accent-purple-bg:  #ebebfc;
-    --accent-purple-text:#3830a0;
-    --accent-blue-bg:    #e4f0fb;
-    --accent-blue-text:  #184e90;
-    --icon-leg:  #d6f0e4;
-    --icon-back: #dceef8;
-    --icon-core: #fbe9d2;
+    --bg:  #1c1c1a; --bg2: #252522; --bg3: #2e2e2b;
+    --t1:  #e8e6de; --t2:  #a8a69e; --t3:  #6e6c66;
+    --b0:  rgba(255,255,255,0.05);
+    --b1:  rgba(255,255,255,0.08);
+    --b2:  rgba(255,255,255,0.13);
+    --b3:  rgba(255,255,255,0.22);
+    --green-bg:  #0d3324; --green-t:  #5fcca0;
+    --amber-bg:  #3a2206; --amber-t:  #f0ae5a;
+    --purple-bg: #1a1850; --purple-t: #a8a0f0;
+    --blue-bg:   #0e2c4a; --blue-t:   #78b8f4;
+    --coral-bg:  #3a1208; --coral-t:  #f07060;
+    --icon-leg:  #0e3020; --icon-back: #0c2438; --icon-core: #3a2206;
   }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg3);
+  color: var(--t1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-primary:   #1c1c1a;
-      --bg-secondary: #252522;
-      --bg-tertiary:  #2e2e2b;
-      --text-primary: #e8e6de;
-      --text-secondary:#a8a69e;
-      --text-tertiary: #6e6c66;
-      --border-light: rgba(255,255,255,0.07);
-      --border-mid:   rgba(255,255,255,0.12);
-      --border-strong:rgba(255,255,255,0.2);
-      --accent-green-bg:   #0d3324;
-      --accent-green-text: #5fcca0;
-      --accent-amber-bg:   #3a2206;
-      --accent-amber-text: #f0ae5a;
-      --accent-purple-bg:  #1a1850;
-      --accent-purple-text:#a8a0f0;
-      --accent-blue-bg:    #0e2c4a;
-      --accent-blue-text:  #78b8f4;
-      --icon-leg:  #0e3020;
-      --icon-back: #0c2438;
-      --icon-core: #3a2206;
-    }
-  }
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--b1);
+  display: flex; align-items: center;
+}
+.nav-inner {
+  max-width: 760px; margin: 0 auto; width: 100%;
+  padding: 0 16px;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-logo {
+  font-size: 14px; font-weight: 500;
+  color: var(--t1);
+  margin-right: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex; gap: 2px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--t2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .12s, color .12s;
+  border: none; background: none; font-family: inherit;
+}
+.nav-link:hover { background: var(--bg2); color: var(--t1); }
+.nav-link.active { background: var(--bg2); color: var(--t1); font-weight: 500; }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ===== LAYOUT ===== */
+.page { display: none; padding-top: var(--nav-h); }
+.page.active { display: block; }
+.container { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
 
-  body {
-    font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    min-height: 100vh;
-    padding: 0 0 60px;
-    -webkit-font-smoothing: antialiased;
-  }
+/* ===== HERO ===== */
+.hero {
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  padding: 28px 24px 24px;
+  margin-bottom: 20px;
+}
+.hero-title { font-size: 22px; font-weight: 500; line-height: 1.3; }
+.hero-sub { font-size: 14px; color: var(--t2); margin-top: 8px; line-height: 1.7; }
 
-  /* Header */
-  .site-header {
-    background: var(--bg-primary);
-    border-bottom: 1px solid var(--border-light);
-    padding: 24px 20px 20px;
-    position: sticky; top: 0; z-index: 10;
-  }
-  .header-inner {
-    max-width: 680px;
-    margin: 0 auto;
-  }
-  .site-title {
-    font-size: 18px; font-weight: 500;
-    color: var(--text-primary);
-    letter-spacing: -.01em;
-  }
-  .site-sub {
-    font-size: 12px;
-    color: var(--text-tertiary);
-    margin-top: 3px;
-  }
+/* ===== SCIENCE CARDS ===== */
+.science-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 20px;
+}
+@media (max-width: 520px) { .science-grid { grid-template-columns: 1fr; } }
+.science-card {
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  padding: 18px;
+}
+.science-card-icon { font-size: 22px; margin-bottom: 10px; }
+.science-card-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.science-card-body { font-size: 13px; color: var(--t2); line-height: 1.75; }
+.science-card-body strong { color: var(--t1); font-weight: 500; }
 
-  /* Main content */
-  .main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 20px 16px 0;
-  }
+/* ===== OVERVIEW TABLE ===== */
+.overview {
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.overview-header {
+  padding: 14px 18px 10px;
+  font-size: 13px; font-weight: 500;
+}
+.overview-row {
+  display: flex; align-items: center;
+  padding: 12px 18px;
+  border-top: 1px solid var(--b0);
+  gap: 12px;
+  cursor: pointer;
+  transition: background .12s;
+}
+.overview-row:hover { background: var(--bg2); }
+.overview-badge {
+  font-size: 11px; padding: 3px 9px; border-radius: 99px; flex-shrink: 0;
+}
+.overview-row-title { font-size: 14px; font-weight: 500; flex: 1; }
+.overview-row-sub { font-size: 12px; color: var(--t3); }
+.overview-arrow { color: var(--t3); font-size: 12px; }
 
-  /* Tabs */
-  .tabs {
-    display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
-  }
-  .tab {
-    padding: 9px 16px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-mid);
-    background: var(--bg-primary);
-    color: var(--text-secondary);
-    cursor: pointer; font-size: 13px; font-weight: 400;
-    font-family: inherit;
-    transition: all .15s;
-    display: flex; align-items: center; gap: 6px;
-    user-select: none;
-  }
-  .tab:hover { border-color: var(--border-strong); }
-  .tab.active {
-    background: var(--bg-primary);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-    font-weight: 500;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  }
-  .tab-badge {
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 99px;
-    font-weight: 400;
-  }
-  .badge-full   { background: var(--accent-green-bg);  color: var(--accent-green-text); }
-  .badge-mini   { background: var(--accent-amber-bg);  color: var(--accent-amber-text); }
-  .badge-gap    { background: var(--accent-purple-bg); color: var(--accent-purple-text);}
+/* ===== WEEK SCHEDULE ===== */
+.week {
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.week-header { padding: 14px 18px 10px; font-size: 13px; font-weight: 500; }
+.week-days { display: flex; gap: 0; }
+.week-day {
+  flex: 1;
+  padding: 10px 6px;
+  text-align: center;
+  border-left: 1px solid var(--b0);
+}
+.week-day:first-child { border-left: none; }
+.week-day-name { font-size: 11px; color: var(--t3); margin-bottom: 4px; }
+.week-day-content { font-size: 11px; font-weight: 500; line-height: 1.4; }
+.day-full    { color: var(--green-t); }
+.day-mini    { color: var(--amber-t); }
+.day-rest    { color: var(--t3); }
+.day-gap     { color: var(--purple-t); }
 
-  /* Total bar */
-  .total-bar {
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 14px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    background: var(--bg-primary);
-    margin-bottom: 18px;
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-  .total-bar strong { color: var(--text-primary); font-weight: 500; }
+/* ===== SECTION HEADER ===== */
+.section-page-header {
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  padding: 20px 20px 18px;
+  margin-bottom: 18px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.section-page-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.section-page-title { font-size: 18px; font-weight: 500; margin-bottom: 5px; }
+.section-page-desc { font-size: 13px; color: var(--t2); line-height: 1.7; }
 
-  /* Section label */
-  .section-label {
-    font-size: 11px;
-    color: var(--text-tertiary);
-    margin: 18px 0 8px;
-    font-weight: 500;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
+/* ===== TABS ===== */
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab {
+  padding: 8px 14px; border-radius: var(--rl);
+  border: 1px solid var(--b2);
+  background: var(--bg); color: var(--t2);
+  cursor: pointer; font-size: 13px; font-family: inherit;
+  transition: all .12s; display: flex; align-items: center; gap: 6px;
+  user-select: none;
+}
+.tab:hover { border-color: var(--b3); }
+.tab.active { border-color: var(--b3); color: var(--t1); font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.tab-badge {
+  font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 400;
+}
+.badge-green  { background: var(--green-bg);  color: var(--green-t); }
+.badge-amber  { background: var(--amber-bg);  color: var(--amber-t); }
+.badge-blue   { background: var(--blue-bg);   color: var(--blue-t); }
+.badge-purple { background: var(--purple-bg); color: var(--purple-t); }
+.badge-coral  { background: var(--coral-bg);  color: var(--coral-t); }
 
-  /* Card */
-  .card {
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    background: var(--bg-primary);
-    margin-bottom: 8px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color .15s, box-shadow .15s;
-  }
-  .card:hover { border-color: var(--border-mid); }
-  .card.open  { border-color: var(--border-mid); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+/* ===== PANEL ===== */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
-  .card-header {
-    display: flex; align-items: center; gap: 12px;
-    padding: 13px 14px;
-  }
-  .icon {
-    width: 38px; height: 38px;
-    border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; flex-shrink: 0;
-  }
-  .icon-leg  { background: var(--icon-leg); }
-  .icon-back { background: var(--icon-back); }
-  .icon-core { background: var(--icon-core); }
+/* ===== TOTAL BAR ===== */
+.total-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  background: var(--bg);
+  margin-bottom: 16px;
+  font-size: 13px; color: var(--t2);
+}
+.total-bar strong { color: var(--t1); font-weight: 500; }
 
-  .card-info { flex: 1; min-width: 0; }
-  .card-title { font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.3; }
-  .card-sub   { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+/* ===== GROUP LABEL ===== */
+.group-label {
+  font-size: 11px; color: var(--t3);
+  margin: 18px 0 8px;
+  font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+}
 
-  .card-meta  { text-align: right; flex-shrink: 0; }
-  .card-sets  { font-size: 13px; font-weight: 500; color: var(--text-primary); white-space: nowrap; }
-  .card-target{ font-size: 11px; color: var(--text-tertiary); margin-top: 2px; white-space: nowrap; }
+/* ===== CARD ===== */
+.card {
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  background: var(--bg);
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .12s, box-shadow .12s;
+}
+.card:hover { border-color: var(--b2); }
+.card.open  { border-color: var(--b2); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px;
+}
+.icon {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.icon-leg  { background: var(--icon-leg); }
+.icon-back { background: var(--icon-back); }
+.icon-core { background: var(--icon-core); }
+.icon-stretch-hip  { background: #fde8f0; }
+.icon-stretch-back { background: #e8eef8; }
+.icon-stretch-dyn  { background: #e8f8ee; }
 
-  .chevron {
-    margin-left: 6px; font-size: 10px;
-    color: var(--text-tertiary);
-    transition: transform .2s;
-    flex-shrink: 0;
-  }
-  .card.open .chevron { transform: rotate(180deg); }
+@media (prefers-color-scheme: dark) {
+  .icon-stretch-hip  { background: #3a0c20; }
+  .icon-stretch-back { background: #0e1e3a; }
+  .icon-stretch-dyn  { background: #0e2a1a; }
+}
 
-  .card-desc {
-    padding: 0 14px;
-    max-height: 0; overflow: hidden;
-    transition: max-height .28s ease, padding .2s;
-    font-size: 13px; color: var(--text-secondary); line-height: 1.75;
-    border-top: 0 solid var(--border-light);
-  }
-  .card.open .card-desc {
-    max-height: 300px;
-    padding: 10px 14px 16px;
-    border-top: 1px solid var(--border-light);
-  }
+.card-info { flex: 1; min-width: 0; }
+.card-title { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.card-sub   { font-size: 12px; color: var(--t2); margin-top: 2px; }
+.card-meta  { text-align: right; flex-shrink: 0; }
+.card-sets  { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.card-target{ font-size: 11px; color: var(--t3); margin-top: 2px; white-space: nowrap; }
+.chevron    { margin-left: 6px; font-size: 10px; color: var(--t3); transition: transform .2s; flex-shrink: 0; }
+.card.open .chevron { transform: rotate(180deg); }
+.card-desc {
+  padding: 0 14px; max-height: 0; overflow: hidden;
+  transition: max-height .28s ease, padding .2s;
+  font-size: 13px; color: var(--t2); line-height: 1.75;
+  border-top: 0 solid var(--b1);
+}
+.card.open .card-desc {
+  max-height: 400px; padding: 10px 14px 16px;
+  border-top: 1px solid var(--b1);
+}
 
-  /* Tip */
-  .tip {
-    font-size: 12px; color: var(--text-tertiary);
-    margin-top: 6px;
-    padding: 10px 13px;
-    background: var(--bg-secondary);
-    border-radius: var(--radius-md);
-    line-height: 1.6;
-  }
-  .tip strong { color: var(--text-secondary); font-weight: 500; }
+/* ===== TIP ===== */
+.tip {
+  font-size: 12px; color: var(--t3);
+  margin-top: 6px; padding: 10px 13px;
+  background: var(--bg2); border-radius: var(--r);
+  line-height: 1.6;
+}
+.tip strong { color: var(--t2); font-weight: 500; }
 
-  /* Panel */
-  .panel { display: none; }
-  .panel.active { display: block; }
+/* ===== SCIENCE INLINE ===== */
+.science-inline {
+  background: var(--bg2);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  font-size: 13px; color: var(--t2);
+  line-height: 1.75; margin-bottom: 16px;
+}
+.science-inline strong { color: var(--t1); font-weight: 500; }
 
-  /* Footer */
-  .footer {
-    max-width: 680px;
-    margin: 36px auto 0;
-    padding: 0 16px;
-    font-size: 12px;
-    color: var(--text-tertiary);
-    text-align: center;
-    line-height: 1.6;
-  }
+/* ===== CALLOUT ===== */
+.callout {
+  border-left: 3px solid;
+  padding: 10px 14px;
+  border-radius: 0 var(--r) var(--r) 0;
+  font-size: 13px; line-height: 1.7;
+  margin-bottom: 12px;
+}
+.callout-green  { border-color: var(--green-t);  background: var(--green-bg);  color: var(--green-t); }
+.callout-amber  { border-color: var(--amber-t);  background: var(--amber-bg);  color: var(--amber-t); }
+.callout-blue   { border-color: var(--blue-t);   background: var(--blue-bg);   color: var(--blue-t); }
 
-  /* Mobile tweak */
-  @media (max-width: 480px) {
-    .card-meta { display: none; }
-    .tabs { gap: 6px; }
-    .tab { padding: 8px 12px; font-size: 12px; }
-  }
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center; font-size: 12px; color: var(--t3);
+  padding: 20px 16px 40px; line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .card-meta { display: none; }
+  .science-grid { grid-template-columns: 1fr; }
+  .week-day-content { font-size: 10px; }
+  .hero-title { font-size: 18px; }
+}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="site-title">🏠 自宅トレーニングメニュー</div>
-    <div class="site-sub">脚・臀部・体幹中心 ／ 静音 ／ 器具なし〜2kgペットボトル・腹筋ローラー</div>
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">🏠 トレーニング</div>
+    <div class="nav-links">
+      <button class="nav-link active" data-page="home"    onclick="showPage('home')">トップ</button>
+      <button class="nav-link"        data-page="stretch" onclick="showPage('stretch')">柔軟・ストレッチ</button>
+      <button class="nav-link"        data-page="strength"onclick="showPage('strength')">筋トレ</button>
+      <button class="nav-link"        data-page="gap"     onclick="showPage('gap')">スキマ時間</button>
+    </div>
   </div>
-</header>
+</nav>
 
-<main class="main">
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-title">見た目を崩さず、代謝を上げる。<br>後ろ側から鍛える自宅トレーニング。</div>
+    <div class="hero-sub">胸や腕を鍛えすぎると服のシルエットが崩れる。でも健康のために基礎代謝は上げたい。<br>そのジレンマを解決する、科学的根拠に基づいたメニューです。器具なし〜2kgペットボトルと腹筋ローラーだけ。静音。自宅完結。</div>
+  </div>
+
+  <!-- なぜこのメニューか -->
+  <div class="group-label">🔬 なぜこのメニューなのか</div>
+
+  <div class="science-grid">
+    <div class="science-card">
+      <div class="science-card-icon">⬛</div>
+      <div class="science-card-title">後ろ側の筋肉が「本当の力」の源</div>
+      <div class="science-card-body">
+        臀筋・ハムストリング・脊柱起立筋などの<strong>ポステリアチェーン（後面筋群）</strong>は、立つ・歩く・持ち上げるなど日常のほぼ全動作の起点。前側の胸筋や腕は「仕上げ」に過ぎない。スポーツ科学では、後面の強さが全身パフォーマンスと腰痛予防に直結すると示されている。
+      </div>
+    </div>
+    <div class="science-card">
+      <div class="science-card-icon">🔥</div>
+      <div class="science-card-title">大きな筋肉ほど代謝が上がる</div>
+      <div class="science-card-body">
+        脚・臀部の筋肉群は全身の筋肉量の<strong>約65〜70%</strong>を占める。ここを鍛えると安静時代謝（何もしなくても消費するカロリー）が最も効率よく上がる。胸や腕だけ鍛えても代謝への影響は限定的。「脚こそ代謝改善の本丸」というのは運動生理学の共通見解。
+      </div>
+    </div>
+    <div class="science-card">
+      <div class="science-card-icon">👕</div>
+      <div class="science-card-title">胸・腕をあえて鍛えない理由</div>
+      <div class="science-card-body">
+        大胸筋や上腕二頭筋は比較的小さな筋肉で、発達すると<strong>肩幅・胸板・腕周りが増大</strong>しシャツのシルエットに直接影響する。一方、臀部や太もも・背面は服の下に隠れやすく、発達しても「体育教師シルエット」にならない。代謝を上げながら見た目は維持できる。
+      </div>
+    </div>
+    <div class="science-card">
+      <div class="science-card-icon">🧘</div>
+      <div class="science-card-title">柔軟性も同じくらい重要</div>
+      <div class="science-card-body">
+        筋トレだけでは股関節・ハムストリングが硬くなりやすく、フォームの悪化や腰痛につながる。<strong>動的ストレッチ（運動前）と静的ストレッチ（運動後）</strong>を組み合わせることで可動域が広がり、筋肉の回復も速くなる。現代の運動科学では「柔軟性と筋力はセット」が基本。
+      </div>
+    </div>
+  </div>
+
+  <!-- 設計思想 -->
+  <div class="science-inline">
+    <strong>このメニューの設計思想：</strong>① 後面・脚を優先して代謝を最大化、② 胸・腕種目を除外してシルエット維持、③ 柔軟性をセットで管理して怪我と腰痛を予防、④ 静音・自宅・最小器具で毎日続けられる構成にする——この4つを同時に満たすように組んでいます。
+  </div>
+
+  <!-- メニュー概要 -->
+  <div class="group-label">📋 メニュー概要</div>
+  <div class="overview">
+    <div class="overview-header">各セクションをタップして移動できます</div>
+    <div class="overview-row" onclick="showPage('stretch')">
+      <span class="overview-badge badge-blue">🧘 柔軟・ストレッチ</span>
+      <div>
+        <div class="overview-row-title">動的ストレッチ（前）＋ 静的ストレッチ（後）</div>
+        <div class="overview-row-sub">トレ前5分 · トレ後10分 · 単体でもOK</div>
+      </div>
+      <span class="overview-arrow">›</span>
+    </div>
+    <div class="overview-row" onclick="showPage('strength')">
+      <span class="overview-badge badge-green">🏋️ 筋トレ</span>
+      <div>
+        <div class="overview-row-title">脚・臀部 ／ 背面 ／ 体幹の3部位</div>
+        <div class="overview-row-sub">フルセット45〜60分 · ミニマム20分</div>
+      </div>
+      <span class="overview-arrow">›</span>
+    </div>
+    <div class="overview-row" onclick="showPage('gap')">
+      <span class="overview-badge badge-purple">⚡ スキマ時間</span>
+      <div>
+        <div class="overview-row-title">1〜3分でできる単発種目</div>
+        <div class="overview-row-sub">CM中・仕事の合間・寝る前</div>
+      </div>
+      <span class="overview-arrow">›</span>
+    </div>
+  </div>
+
+  <!-- 週スケジュール -->
+  <div class="group-label">📅 週スケジュール例</div>
+  <div class="week">
+    <div class="week-header">無理なく続けるベースライン（週3〜4回）</div>
+    <div class="week-days">
+      <div class="week-day">
+        <div class="week-day-name">月</div>
+        <div class="week-day-content day-full">ストレッチ<br>＋<br>筋トレ<br>フル</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">火</div>
+        <div class="week-day-content day-gap">スキマ<br>のみ</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">水</div>
+        <div class="week-day-content day-mini">ストレッチ<br>＋<br>筋トレ<br>ミニマム</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">木</div>
+        <div class="week-day-content day-rest">休み</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">金</div>
+        <div class="week-day-content day-full">ストレッチ<br>＋<br>筋トレ<br>フル</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">土</div>
+        <div class="week-day-content day-gap">スキマ<br>のみ</div>
+      </div>
+      <div class="week-day">
+        <div class="week-day-name">日</div>
+        <div class="week-day-content day-rest">休み</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    忙しい日はスキマ1種目だけでもOK。「ゼロの日を作らない」ことが長期的な効果の鍵。1回のフルセットより、毎日少しの習慣の方が代謝改善には効果的。
+  </div>
+  <div class="callout callout-amber">
+    このメニューは一般的な運動科学の知見をベースに構成していますが、持病や怪我がある場合は医師・トレーナーへの相談を優先してください。
+  </div>
+
+</div>
+</div><!-- /home -->
+
+<!-- ===== STRETCH ===== -->
+<div class="page" id="page-stretch">
+<div class="container">
+
+  <div class="section-page-header">
+    <div class="section-page-icon">🧘</div>
+    <div>
+      <div class="section-page-title">柔軟・ストレッチ</div>
+      <div class="section-page-desc">
+        トレーニングの効果を最大化し、腰痛・怪我を防ぐためのストレッチメニュー。<strong>トレ前は動的（体を動かしながら）、トレ後は静的（伸ばしてキープ）</strong>が科学的に正しい使い分けです。柔軟性だけ高めたい日は単体でやっても◎。
+      </div>
+    </div>
+  </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('full')">フルセット <span class="tab-badge badge-full">30〜60分</span></button>
-    <button class="tab" onclick="switchTab('mini')">ミニマム <span class="tab-badge badge-mini">〜20分</span></button>
-    <button class="tab" onclick="switchTab('gap')">スキマ <span class="tab-badge badge-gap">数分</span></button>
+    <button class="tab active" onclick="switchTab('stretch','dynamic')">動的ストレッチ <span class="tab-badge badge-green">トレ前 5分</span></button>
+    <button class="tab" onclick="switchTab('stretch','static')">静的ストレッチ <span class="tab-badge badge-blue">トレ後 10分</span></button>
   </div>
 
-  <!-- ======== FULL ======== -->
-  <div class="panel active" id="panel-full">
-    <div class="total-bar">全部こなすと <strong>45〜60分</strong>。カードをタップすると動き方の説明が出るよ。</div>
+  <!-- 動的 -->
+  <div class="tab-panel active" id="stretch-dynamic">
+    <div class="total-bar">筋温を上げて可動域を広げる。<strong>全部で5分ほど</strong>。静的ストレッチは逆にパフォーマンスを下げるのでトレ前はNG。</div>
 
-    <div class="section-label">🦵 脚・臀部（代謝の核）</div>
+    <div class="group-label">🔄 股関節・下半身の動的ストレッチ</div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-dyn">🦵</div>
+        <div class="card-info">
+          <div class="card-title">レッグスイング（前後）</div>
+          <div class="card-sub">股関節の可動域を一気に広げる</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各20回 × 1</div>
+          <div class="card-target">股関節・ハムストリング</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">壁や椅子に片手で触れてバランスを取り、片脚を前後にリズミカルに振る。振り幅は痛みのない範囲でだんだん大きくしていく。脚に余計な力を入れず、振り子のように重力に任せるのがコツ。左右それぞれ20回。股関節周りの固まりをほぐす基本中の基本。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-dyn">⭕</div>
+        <div class="card-info">
+          <div class="card-title">ヒップサークル</div>
+          <div class="card-sub">股関節を大きく回す</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各10回 × 1</div>
+          <div class="card-target">股関節全方向</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">足を肩幅に開いて立ち、両手を腰に当てる。骨盤を大きくゆっくり円を描くように回す。前→横→後→横の順で、なるべく大きな円を意識する。正方向10回、逆方向10回。デスクワークで固まった股関節周りを3次元的にほぐす。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-dyn">🐱</div>
+        <div class="card-info">
+          <div class="card-title">キャット＆カウ</div>
+          <div class="card-sub">脊椎を呼吸に合わせて動かす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">10回 × 1</div>
+          <div class="card-target">脊椎・体幹</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">四つ這いになる。息を吸いながら背中を反らせて顔を上げる（カウ）、息を吐きながら背中を丸めて顔を下げる（キャット）。これを交互にゆっくり繰り返す。呼吸と連動させることが重要。脊椎全体を節ごとに動かすイメージで。体幹のアクティベーションにもなる。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-dyn">🚶</div>
+        <div class="card-info">
+          <div class="card-title">ランジ＆ツイスト</div>
+          <div class="card-sub">股関節と胸椎を同時にほぐす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各5回 × 1</div>
+          <div class="card-target">股関節・胸椎・体幹</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">片脚を大きく前に踏み出してランジ姿勢を取る。前に出した脚と同じ側の手を頭の後ろに添えて、胸を開くように上体を大きく回旋させる。前側の股関節の付け根が伸びる感覚と、胸椎が回る感覚を意識する。左右交互に5回ずつ。筋トレ前の1〜2分でできる最強の準備運動。</div>
+    </div>
+
+    <div class="tip">💡 <strong>動的ストレッチのポイント：</strong>「痛みのない範囲で可動域を広げる」こと。強く伸ばしすぎず、動きのリズムで温める感覚で。</div>
+  </div>
+
+  <!-- 静的 -->
+  <div class="tab-panel" id="stretch-static">
+    <div class="total-bar">トレ後の筋肉が温まった状態でやるのが最も効果的。<strong>10〜15分</strong>。各ストレッチは<strong>30〜60秒キープ</strong>が目安。</div>
+
+    <div class="group-label">🦵 股関節・下半身（このメニューの最優先ゾーン）</div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-hip">🏃</div>
+        <div class="card-info">
+          <div class="card-title">腸腰筋ストレッチ（ランジ姿勢）</div>
+          <div class="card-sub">デスクワーカー最重要。股関節前面を伸ばす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各30〜60秒</div>
+          <div class="card-target">腸腰筋・大腿直筋</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">片脚を前に出してランジ姿勢を取り、後ろ脚の膝を床につける。上体を真っ直ぐに保ちながら、腰を前方に押し出す。後ろ脚の股関節前面〜太もも前がストレッチされる感覚が正解。腸腰筋は座りすぎで縮みやすく、硬いと腰痛・骨盤前傾の原因になる。このメニューで最も重要なストレッチ。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-hip">🦵</div>
+        <div class="card-info">
+          <div class="card-title">ハムストリングストレッチ</div>
+          <div class="card-sub">太もも裏を伸ばす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各30〜60秒</div>
+          <div class="card-target">ハムストリング</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">仰向けに寝て、片脚を持ち上げてタオルやヨガベルトを足裏に引っかけて引き寄せる（なければ両手で膝裏を持ってOK）。膝はできるだけ伸ばした状態で、太もも裏が伸びる感覚を感じる。反動をつけず、静かに30〜60秒キープ。ヒップヒンジやブルガリアンスクワット後に特に重要。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-hip">🍑</div>
+        <div class="card-info">
+          <div class="card-title">臀部ストレッチ（4の字）</div>
+          <div class="card-sub">お尻の深部をじっくり伸ばす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各30〜60秒</div>
+          <div class="card-target">臀筋群・梨状筋</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">仰向けで膝を立て、片脚の足首を反対の太ももの上に乗せて「4の字」を作る。両手で下の脚の太もも裏を持ってゆっくり引き寄せる。上の脚のお尻の奥がじんわり伸びる感覚が正解。臀筋・梨状筋（深部の小さな筋肉）が伸びる。グルートブリッジの後に必ずやると回復が早い。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-hip">🧎</div>
+        <div class="card-info">
+          <div class="card-title">内ももストレッチ（蝶々座り）</div>
+          <div class="card-sub">ワイドスクワット後に必須</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">30〜60秒</div>
+          <div class="card-target">内転筋群</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">座って両足の裏を合わせ、膝を外に開く（蝶々のポーズ）。両手で足を持ち、背筋を伸ばしながら上体を少し前に倒す。内もも〜股関節内側がじんわり伸びる感覚。反動をつけず静かにキープ。ワイドスクワットは内転筋を使うので、このストレッチが疲労回復と翌日のだるさ軽減に効く。</div>
+    </div>
+
+    <div class="group-label">🔙 背面・胸椎</div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-back">🌀</div>
+        <div class="card-info">
+          <div class="card-title">胸椎回旋ストレッチ</div>
+          <div class="card-sub">背中の固まりをほぐす</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">各10回 × 1</div>
+          <div class="card-target">胸椎・広背筋</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">横向きに寝て両膝を90度に曲げる。上の手を天井に向けて、胸を開くように回旋させる。腰は動かさず、胸椎（背中の上〜中）だけを回転させるイメージ。呼吸に合わせてゆっくり行う。デスクワークで胸椎が固まると猫背・肩こりの原因になる。背面トレ後に特に重要。</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon icon-stretch-back">🙇</div>
+        <div class="card-info">
+          <div class="card-title">チャイルドポーズ</div>
+          <div class="card-sub">背面全体のクールダウン</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-sets">30〜60秒</div>
+          <div class="card-target">背面全体・股関節</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-desc">四つ這いから、膝を開いてお尻をかかとの方に落とし、両手を前に伸ばして上体を床に預ける。背中全体・お尻・股関節が同時にストレッチされる。呼吸を深くして、吐くたびに少し床に近づくイメージ。全種目終了後のクールダウンに最適。心拍数も落ち着く。</div>
+    </div>
+
+    <div class="tip">💡 <strong>静的ストレッチの鉄則：</strong>「痛い」ではなく「気持ちいい程度に伸びている」感覚でキープ。強く伸ばしすぎると筋肉が防御反応で縮む（逆効果）。呼吸は止めない。</div>
+  </div>
+
+</div>
+</div><!-- /stretch -->
+
+<!-- ===== STRENGTH ===== -->
+<div class="page" id="page-strength">
+<div class="container">
+
+  <div class="section-page-header">
+    <div class="section-page-icon">🏋️</div>
+    <div>
+      <div class="section-page-title">筋トレメニュー</div>
+      <div class="section-page-desc">脚・臀部・背面・体幹を中心に構成。胸・腕種目は意図的に外してあります。器具は2kgペットボトルと腹筋ローラーのみ。全種目ほぼ無音で自宅完結。</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('strength','full')">フルセット <span class="tab-badge badge-green">45〜60分</span></button>
+    <button class="tab" onclick="switchTab('strength','mini')">ミニマム <span class="tab-badge badge-amber">〜20分</span></button>
+  </div>
+
+  <!-- フル -->
+  <div class="tab-panel active" id="strength-full">
+    <div class="total-bar">全部こなすと <strong>45〜60分</strong>。カードをタップすると動き方の説明が出ます。</div>
+
+    <div class="group-label">🦵 脚・臀部（代謝の核 / 体の筋肉の約70%）</div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
@@ -277,11 +709,11 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">15〜20回 × 3</div>
-          <div class="card-target">大腿四頭筋・臀部</div>
+          <div class="card-target">大腿四頭筋・臀部・内転筋</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">足を肩幅より広め（1.5倍くらい）に開いて、つま先をやや外側に向ける。背筋を伸ばしたまま、膝とつま先の方向を合わせながら真下に腰を落とす。太ももが床と平行になったら戻す。普通の幅より内ももと臀部に効く。ゆっくり3秒かけて降りると効果UP。ペットボトル両手持ちで強度アップ可。</div>
+      <div class="card-desc">足を肩幅より広め（1.5倍くらい）に開いて、つま先をやや外側（30〜45度）に向ける。背筋を伸ばしたまま、膝とつま先の方向を合わせながら真下に腰を落とす。太ももが床と平行になったら戻す。ゆっくり3秒かけて降りると効果UP。ペットボトル両手持ちで負荷増加できる。内ももと臀部に効いている感覚が正解。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
@@ -293,11 +725,11 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">各10回 × 3</div>
-          <div class="card-target">臀部・ハムストリング</div>
+          <div class="card-target">臀筋群・ハムストリング</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">椅子やソファの前に背を向けて立ち、片足のつま先を後ろの座面に乗せる。前脚だけで体重を支えながら、前膝が90度になるまで腰を真下に落とす。前膝がつま先より前に出ないよう注意。片脚ずつやるので臀部に強烈に効く。最初はゆっくりバランスを取りながら。ペットボトルを手に持ってもOK。</div>
+      <div class="card-desc">椅子やソファの前に背を向けて立ち、片足のつま先を後ろの座面に乗せる。前脚だけで体重を支えながら、前膝が90度になるまで腰を真下に落とす。前膝がつま先より前に出ないよう注意。片脚ずつやるので臀部に強烈に効く。最初はゆっくりバランスを取りながら。ペットボトルを両手に持つと負荷UP。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
@@ -305,34 +737,34 @@
         <div class="icon icon-leg">🍑</div>
         <div class="card-info">
           <div class="card-title">グルートブリッジ</div>
-          <div class="card-sub">仰向けで腰を持ち上げる</div>
+          <div class="card-sub">仰向けで腰を持ち上げる。ほぼ無音◎</div>
         </div>
         <div class="card-meta">
           <div class="card-sets">20回 × 3</div>
-          <div class="card-target">臀部・ハムストリング</div>
+          <div class="card-target">臀筋群・ハムストリング</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">仰向けに寝て、膝を立てる（かかとはお尻から拳2つ分くらい）。足裏で床を押しながら、お尻をギュッと締めて腰を持ち上げる。肩〜膝が一直線になったらキープ1秒、ゆっくり下ろす。お腹や太もも前側ではなく、必ずお尻に力を入れる意識で。音がほぼ出ないので◎。ペットボトルをお腹に乗せると強度UP。</div>
+      <div class="card-desc">仰向けに寝て、膝を立てる（かかとはお尻から拳2つ分くらい）。足裏で床を押しながら、お尻をギュッと締めて腰を持ち上げる。肩〜膝が一直線になったらキープ1秒、ゆっくり下ろす。お腹や太もも前側ではなく、必ずお尻に力を入れる意識で。ペットボトルをお腹に乗せると強度UP。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
         <div class="icon icon-leg">↗️</div>
         <div class="card-info">
-          <div class="card-title">ヒップヒンジ（片手RDL）</div>
+          <div class="card-title">ヒップヒンジ（RDL）</div>
           <div class="card-sub">上半身を前に倒してハムを伸ばす</div>
         </div>
         <div class="card-meta">
           <div class="card-sets">15回 × 3</div>
-          <div class="card-target">ハムストリング・臀部</div>
+          <div class="card-target">ハムストリング・臀筋群</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">ペットボトルを片手に持ち、片脚で立つ（最初は両脚でもOK）。背筋を真っ直ぐ保ったまま、股関節を折るように上半身を前に倒す。膝は軽く曲げてOK。お尻が後ろに引っ張られる感覚・太もも裏がピンと張る感覚が正解。深くお辞儀するイメージ。ゆっくりやるほど効く。</div>
+      <div class="card-desc">ペットボトルを両手に持ち、片脚で立つ（最初は両脚でもOK）。背筋を真っ直ぐ保ったまま、股関節を折るように上半身を前に倒す。膝は軽く曲げてOK。お尻が後ろに引っ張られる感覚・太もも裏がピンと張る感覚が正解。深くお辞儀するイメージ。ゆっくりやるほど効く。</div>
     </div>
 
-    <div class="section-label">🔙 背面・体幹（姿勢・基盤）</div>
+    <div class="group-label">🔙 背面・体幹（姿勢・ポステリアチェーン）</div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
@@ -343,11 +775,11 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">各10回 × 2</div>
-          <div class="card-target">脊柱起立筋・体幹</div>
+          <div class="card-target">脊柱起立筋・体幹・臀部</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">四つ這い（手は肩の下、膝は腰の下）になり、背中を水平に保つ。右手と左脚を同時にゆっくり伸ばし、3秒キープして戻す。次は左手・右脚。体がぐらつかないように体幹でバランスを取るのがポイント。腰が反ったり丸まったりしないよう鏡でチェックすると良い。</div>
+      <div class="card-desc">四つ這い（手は肩の下、膝は腰の下）になり、背中を水平に保つ。右手と左脚を同時にゆっくり伸ばし、3秒キープして戻す。次は左手・右脚。体がぐらつかないように体幹でバランスを取るのがポイント。腰が反ったり丸まったりしないよう意識する。背面の筋肉を全部コーディネートする種目。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
@@ -359,14 +791,14 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">12回 × 2</div>
-          <div class="card-target">背面全体</div>
+          <div class="card-target">脊柱起立筋・臀部・ハム</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">うつ伏せに寝て、両手を頭の前に伸ばす。同時に両手両脚を床から浮かせてキープ2秒、ゆっくり下ろす。お腹は床に着けたまま。背中・お尻・ハムが全部収縮する。腰を反りすぎないよう注意。音が出ないので◎。</div>
+      <div class="card-desc">うつ伏せに寝て、両手を頭の前に伸ばす。同時に両手両脚を床から浮かせてキープ2秒、ゆっくり下ろす。お腹は床に着けたまま。背中・お尻・ハムが全部収縮する。腰を反りすぎないよう注意。完全無音で床さえあればできる。</div>
     </div>
 
-    <div class="section-label">⚙️ 体幹（インナーマッスル）</div>
+    <div class="group-label">⚙️ 体幹（インナーマッスル・基盤）</div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
@@ -381,7 +813,7 @@
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">腕立て伏せの形（または肘をついた形）で、頭からかかとまで一直線をキープ。お尻が上がったり腰が落ちたりしないように。地味だが体幹全体に効く。30秒できるようになったら60秒へ。呼吸は止めない。</div>
+      <div class="card-desc">腕立て伏せの形（または肘をついた形）で、頭からかかとまで一直線をキープ。お尻が上がったり腰が落ちたりしないように。30秒できるようになったら60秒へ。呼吸は止めない。体幹全体への効果は絶大だが、地味で正しいフォームが難しい種目。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
@@ -393,21 +825,21 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">8〜12回 × 2</div>
-          <div class="card-target">腹直筋・体幹深層</div>
+          <div class="card-target">腹直筋・広背筋・体幹深層</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">膝をついた状態でローラーを両手で持ち、ゆっくり前に転がす。腰が反らない限界まで伸ばしたら、お腹に力を入れながら引き戻す。最初は少しだけ転がすところから。立ちコロは上級者向けなので焦らなくてOK。お腹だけでなく背中・肩周りにも効く全身種目。</div>
+      <div class="card-desc">膝をついた状態でローラーを両手で持ち、ゆっくり前に転がす。腰が反らない限界まで伸ばしたら、お腹に力を入れながら引き戻す。最初は少しだけ転がすところから。立ちコロは上級者向けなので焦らずに。お腹だけでなく背中・肩周りにも効く全身種目。距離を少しずつ伸ばすことで強度を上げる。</div>
     </div>
 
-    <div class="tip">💡 <strong>順番のコツ：</strong>脚 → 背面 → 体幹の順でやると疲労が分散してやりやすい。セット間は60〜90秒休憩。</div>
+    <div class="tip">💡 <strong>順番のコツ：</strong>脚 → 背面 → 体幹の順でやると疲労が分散してやりやすい。セット間は60〜90秒休憩。ペットボトルは重さを変えれば強度調整が自在。</div>
   </div>
 
-  <!-- ======== MINI ======== -->
-  <div class="panel" id="panel-mini">
-    <div class="total-bar">脚+体幹の精鋭だけ。<strong>15〜20分</strong>でしっかり代謝に効く。</div>
+  <!-- ミニマム -->
+  <div class="tab-panel" id="strength-mini">
+    <div class="total-bar">脚+体幹の精鋭のみ。<strong>15〜20分</strong>でしっかり代謝に効く。</div>
 
-    <div class="section-label">🦵 脚・臀部</div>
+    <div class="group-label">🦵 脚・臀部</div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
@@ -434,14 +866,14 @@
         </div>
         <div class="card-meta">
           <div class="card-sets">20回 × 3</div>
-          <div class="card-target">臀部・ハムストリング</div>
+          <div class="card-target">臀筋群・ハムストリング</div>
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">仰向けに寝て、膝を立てる（かかとはお尻から拳2つ分くらい）。足裏で床を押しながら、お尻をギュッと締めて腰を持ち上げる。肩〜膝が一直線になったらキープ1秒、ゆっくり下ろす。お尻に力を入れる意識で。音がほぼ出ないので◎。</div>
+      <div class="card-desc">仰向けに寝て、膝を立てる。足裏で床を押しながら、お尻をギュッと締めて腰を持ち上げる。肩〜膝が一直線になったらキープ1秒、ゆっくり下ろす。お尻に力を入れる意識で。</div>
     </div>
 
-    <div class="section-label">⚙️ 体幹</div>
+    <div class="group-label">⚙️ 体幹</div>
 
     <div class="card" onclick="toggle(this)">
       <div class="card-header">
@@ -456,7 +888,7 @@
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">腕立て伏せの形（または肘をついた形）で、頭からかかとまで一直線をキープ。お尻が上がったり腰が落ちたりしないように。30秒できるようになったら60秒へ。呼吸は止めない。</div>
+      <div class="card-desc">腕立て伏せの形（または肘をついた形）で、頭からかかとまで一直線をキープ。30秒できるようになったら60秒へ。呼吸は止めない。</div>
     </div>
 
     <div class="card" onclick="toggle(this)">
@@ -472,102 +904,143 @@
         </div>
         <span class="chevron">▼</span>
       </div>
-      <div class="card-desc">膝をついた状態でローラーを両手で持ち、ゆっくり前に転がす。腰が反らない限界まで伸ばしたら、お腹に力を入れながら引き戻す。最初は少しだけ転がすところから。</div>
+      <div class="card-desc">膝をついた状態でローラーを両手で持ち、ゆっくり前に転がす。腰が反らない限界まで伸ばしたら、お腹に力を入れながら引き戻す。</div>
     </div>
 
-    <div class="tip">💡 <strong>このセット：</strong>脚・臀部で代謝をしっかり上げて、ローラーで締める流れ。20分以内で完結。</div>
+    <div class="tip">💡 <strong>このセット：</strong>脚・臀部で代謝をしっかり上げて、ローラーで体幹を締める。20分以内で完結。</div>
   </div>
 
-  <!-- ======== GAP ======== -->
-  <div class="panel" id="panel-gap">
-    <div class="total-bar">テレビCM・トイレ後・仕事の合間に。<strong>1〜3分</strong>でできる単発種目。</div>
+</div>
+</div><!-- /strength -->
 
-    <div class="card" onclick="toggle(this)">
-      <div class="card-header">
-        <div class="icon icon-leg">🏋️</div>
-        <div class="card-info">
-          <div class="card-title">立ったままスクワット</div>
-          <div class="card-sub">とにかく20回だけ</div>
-        </div>
-        <div class="card-meta">
-          <div class="card-sets">20回 × 1</div>
-          <div class="card-target">臀部・大腿四頭筋</div>
-        </div>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="card-desc">どこでもできる。足を肩幅に開いて、ゆっくり腰を落として戻す。机や壁に手を添えてもOK。1セットでも積み重ねると効果がある。座り仕事の合間に特におすすめ。</div>
+<!-- ===== GAP ===== -->
+<div class="page" id="page-gap">
+<div class="container">
+
+  <div class="section-page-header">
+    <div class="section-page-icon">⚡</div>
+    <div>
+      <div class="section-page-title">スキマ時間メニュー</div>
+      <div class="section-page-desc">CM中・トイレ後・仕事の合間・寝る前。1〜3分あれば完結する単発種目。「フルができない日でもゼロにしない」ための最小単位。積み重ねが代謝改善の習慣を作る。</div>
     </div>
-
-    <div class="card" onclick="toggle(this)">
-      <div class="card-header">
-        <div class="icon icon-leg">🍑</div>
-        <div class="card-info">
-          <div class="card-title">グルートブリッジ</div>
-          <div class="card-sub">床があればすぐできる</div>
-        </div>
-        <div class="card-meta">
-          <div class="card-sets">20回 × 1</div>
-          <div class="card-target">臀部</div>
-        </div>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="card-desc">仰向けで膝を立てて、お尻をギュッと上げる。テレビを見ながらでもできる。寝る前にやるのも◎。</div>
-    </div>
-
-    <div class="card" onclick="toggle(this)">
-      <div class="card-header">
-        <div class="icon icon-core">🏄</div>
-        <div class="card-info">
-          <div class="card-title">プランク 30秒</div>
-          <div class="card-sub">1回だけでも習慣になる</div>
-        </div>
-        <div class="card-meta">
-          <div class="card-sets">30秒 × 1</div>
-          <div class="card-target">体幹</div>
-        </div>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="card-desc">腕立て（or 肘つき）の形でキープ。朝起きてすぐ・寝る前など「何かのついで」にやると続きやすい。</div>
-    </div>
-
-    <div class="card" onclick="toggle(this)">
-      <div class="card-header">
-        <div class="icon icon-back">🐦</div>
-        <div class="card-info">
-          <div class="card-title">バードドッグ</div>
-          <div class="card-sub">各5回ずつ</div>
-        </div>
-        <div class="card-meta">
-          <div class="card-sets">各5回 × 1</div>
-          <div class="card-target">背面・体幹</div>
-        </div>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="card-desc">四つ這いで対角の手脚をゆっくり伸ばす。各5回でも体幹・背面のアクティベーションになる。デスクワーク後の腰のだるさ解消にも効果的。</div>
-    </div>
-
-    <div class="tip">💡 <strong>スキマ時間の考え方：</strong>1種目だけでも◎。「毎日何かやった」という積み重ねが大事。フルができない日もスキマでゼロにしない。</div>
   </div>
 
-</main>
+  <div class="callout callout-blue">
+    研究によると、分割した短時間のトレーニングも、連続したトレーニングと同程度の代謝改善効果を持つことが示されています（運動科学の「accumulated exercise」の概念）。スキマ積み重ねは科学的に有効。
+  </div>
 
-<footer class="footer">
-  週スケジュール目安：月・金 フルセット（脚メイン）／ 水 ミニマム（背面・体幹）<br>
-  忙しい日はスキマ1種目だけでも◎
-</footer>
+  <div class="group-label">今すぐできる種目（器具なし）</div>
+
+  <div class="card" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="icon icon-leg">🏋️</div>
+      <div class="card-info">
+        <div class="card-title">スクワット20回</div>
+        <div class="card-sub">立っていればどこでも</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-sets">20回 × 1</div>
+        <div class="card-target">臀部・大腿四頭筋</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-desc">足を肩幅に開いて、ゆっくり腰を落として戻す。机や壁に手を添えてもOK。1セット約1分。座り仕事の合間に特におすすめ。立ち上がったついでにやる癖をつけると続けやすい。</div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="icon icon-leg">🍑</div>
+      <div class="card-info">
+        <div class="card-title">グルートブリッジ20回</div>
+        <div class="card-sub">床があればすぐできる</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-sets">20回 × 1</div>
+        <div class="card-target">臀部</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-desc">仰向けで膝を立てて、お尻をギュッと上げる。テレビを見ながらでもできる。寝る前にやるのも◎。完全無音なので夜でも問題なし。</div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="icon icon-core">🏄</div>
+      <div class="card-info">
+        <div class="card-title">プランク30秒</div>
+        <div class="card-sub">1回でも積み重なる</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-sets">30秒 × 1</div>
+        <div class="card-target">体幹</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-desc">腕立て（or 肘つき）の形でキープ。朝起きてすぐ・寝る前など「何かのついで」にやると続きやすい。30秒×毎日でも体幹が確実に変わる。</div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="icon icon-back">🐦</div>
+      <div class="card-info">
+        <div class="card-title">バードドッグ（各5回）</div>
+        <div class="card-sub">腰のだるさ解消にも</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-sets">各5回 × 1</div>
+        <div class="card-target">背面・体幹</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-desc">四つ這いで対角の手脚をゆっくり伸ばす。各5回でも体幹・背面のアクティベーションになる。デスクワーク後の腰のだるさ解消にも効果的。1〜2分で終わる。</div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="icon icon-stretch-hip">🏃</div>
+      <div class="card-info">
+        <div class="card-title">腸腰筋ストレッチ（片側30秒）</div>
+        <div class="card-sub">デスクワーク後のリセット</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-sets">各30秒</div>
+        <div class="card-target">腸腰筋</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-desc">片脚を前に出したランジ姿勢で、後ろ脚の股関節前面を伸ばす。長時間座っていると腸腰筋が縮んで骨盤が前に引っ張られ、腰痛の原因になる。仕事の合間に1〜2分やるだけで腰のだるさが全然違う。</div>
+  </div>
+
+  <div class="tip">💡 <strong>スキマ時間の哲学：</strong>「完璧なトレーニングができない日」は「何もしない日」ではない。1種目1分でも毎日続ける方が、週1回の完璧なメニューより長期的に体は変わる。</div>
+
+</div>
+</div><!-- /gap -->
 
 <script>
-  function switchTab(id) {
-    document.querySelectorAll('.tab').forEach((t, i) => {
-      t.classList.toggle('active', ['full','mini','gap'][i] === id);
-    });
-    document.querySelectorAll('.panel').forEach(p => {
-      p.classList.toggle('active', p.id === 'panel-' + id);
-    });
-  }
-  function toggle(card) {
-    card.classList.toggle('open');
-  }
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelector('[data-page="' + id + '"]').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function switchTab(section, id) {
+  const panels = document.querySelectorAll('[id^="' + section + '-"]');
+  panels.forEach(p => p.classList.remove('active'));
+  document.getElementById(section + '-' + id).classList.add('active');
+
+  const page = document.getElementById('page-' + section);
+  const tabs = page.querySelectorAll('.tab');
+  tabs.forEach((t, i) => {
+    const ids = section === 'stretch' ? ['dynamic','static'] : ['full','mini'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+}
+
+function toggle(card) {
+  card.classList.toggle('open');
+}
 </script>
 </body>
 </html>
